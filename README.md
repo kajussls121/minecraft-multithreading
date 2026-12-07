@@ -175,8 +175,19 @@ wasted CPU, so pick one.
 ./gradlew runServer      # dev server with the mod
 ```
 
-The first Gradle run downloads Minecraft and decompiles it (NeoForm), which needs a few GB of
-memory for Vineflower; the decompile is the one step that fails on very small CI boxes.
+`gradle/gradle-daemon-jvm.properties` pins the Gradle *daemon* to Java 21, so this works even
+when `java` on your PATH is newer: Gradle 8.14 itself cannot run on Java 25
+(`Unsupported class file major version 69`). Gradle needs a JDK 21 it can find — from
+`JAVA_HOME`, `/usr/lib/jvm`, `~/.sdkman/candidates/java` or `~/.gradle/jdks`.
+
+The first Gradle run downloads Minecraft and decompiles it (NeoForm), which needs a couple of
+gigabytes for Vineflower; `org.gradle.jvmargs=-Xmx2G` in `gradle.properties` covers that, and
+the decompile is the one step that fails on very small CI boxes.
+
+**Network:** the build needs `libraries.minecraft.net` and `piston-data.mojang.com`. If those are
+blocked or reset on your network (common where Mojang's CDN is filtered), dependency resolution
+fails with `Connection reset` before anything is compiled. A proxy/VPN that can reach them is the
+only fix — NeoForm has no mirror setting; `maven.neoforged.net` alone is not enough.
 
 ## Layout
 
