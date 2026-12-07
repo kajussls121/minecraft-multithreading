@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "com.mcmt.multithreading.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PathFinderMixin",
+    "PathNavigationAccessor",
+    "PathNavigationRegionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

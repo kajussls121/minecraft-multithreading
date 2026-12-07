@@ -1,0 +1,73 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+
+// Mojang ships Java 21 for 1.21.1, so mods target Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+dependencies {
+    // No compile-time dependencies beyond Minecraft/NeoForge: this mod only uses
+    // vanilla classes, NeoForge events and Mixin (both provided by the loader).
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    inputs.properties mod_id: mod_id, mod_name: mod_name, mod_version: mod_version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand mod_id: mod_id, mod_name: mod_name, mod_version: mod_version,
+               mod_license: mod_license, mod_group_id: mod_group_id,
+               minecraft_version: minecraft_version,
+               minecraft_version_range: minecraft_version_range,
+               neo_version: neo_version, loader_version_range: loader_version_range
+    }
+}
+
+jar {
+    manifest {
+        attributes(
+            'Implementation-Title': mod_name,
+            'Implementation-Version': mod_version
+        )
+    }
+}

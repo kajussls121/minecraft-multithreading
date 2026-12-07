@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+description = '''
+Moves work that Minecraft runs on the single server thread onto a pool of worker
+threads: mob A* pathfinding, bulk entity queries and a general parallel job
+interface for other mods. Every feature is independently switchable and falls
+back to running on the calling thread if anything goes wrong.
+'''
+
+[[mixins]]
+config = "multithreading.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
