@@ -5,7 +5,7 @@ import net.minecraft.world.level.pathfinder.Path;
 
 /**
  * Implemented onto {@code net.minecraft.world.entity.ai.navigation.PathNavigation} by
- * {@code PathNavigationAccessor}.
+ * {@code PathNavigationAccessMixin}.
  *
  * <p>Vanilla has no setter for the current path, and installing the finished search means
  * replacing the placeholder the mob is holding. The identity check keeps that safe: if the

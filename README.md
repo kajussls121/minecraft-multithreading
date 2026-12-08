@@ -203,6 +203,6 @@ src/main/java/com/mcmt/multithreading/
 ├── metrics/                      lock-free counters
 └── mixin/
     ├── PathFinderMixin.java           dispatch on PathFinder#findPath
-    ├── PathNavigationAccessor.java    install a finished path into a navigation
+    ├── PathNavigationAccessMixin.java install a finished path into a navigation
     └── PathNavigationRegionMixin.java worker-safe profiler
 ```
